@@ -1,6 +1,3 @@
-Initial raspberrypi setup
-=======
-
 In this initial setup we will install the Raspbian OS to the raspberrypi, install docker, kubeadm, and change some network settings.
 
 1. Install on the raspberrypi the raspbian version: Raspbian Stretch Lite ([from here](https://www.raspberrypi.org/downloads/raspbian/)). You can use [Etcher](https://etcher.io/) to do it. 
