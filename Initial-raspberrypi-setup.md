@@ -20,4 +20,8 @@ In this initial setup we will install the Raspbian OS to the raspberrypi, instal
 
     `sh makepi.sh cloud10 192.168.0.10 192.168.0.1 yourPassword`
 
-    What this scrip is going to do is: first, install docker and kubeadm, and change the password. Then it will reboot to finish the network configuration. After this, **the raspberry can be accessed using ssh only on the network configured before**. 
+    What this scrip is going to do is: first configure proxy for UFU. Then, it will install docker and kubeadm, and change the password. After this, it will reboot to finish the network configuration. After this, **the raspberry can be accessed using ssh only on the network configured before**. Before it run the network configuration you can log into the raspberrypi with ssh and the new password and follow along the process with the log.txt file:
+
+    `ssh pi@raspberrypi.local` _(new password)_
+
+    `tail -f log.txt`
