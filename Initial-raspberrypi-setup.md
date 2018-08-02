@@ -1,0 +1,25 @@
+Initial raspberrypi setup
+=======
+
+In this initial setup we will install the Raspbian OS to the raspberrypi, install docker, kubeadm, and change some network settings.
+
+1. Install on the raspberrypi the raspbian version: Raspbian Stretch Lite ([from here](https://www.raspberrypi.org/downloads/raspbian/)). You can use [Etcher](https://etcher.io/) to do it. 
+
+2. After burn the OS to the SD card, create a file called ssh on the /boot directory. It will allow us to connect to the raspberrypi over ssh.
+
+3. Connect the raspberrypi to the local network.
+
+4. Access the raspberrypi using ssh _(you may need to run `ssh-keygen -f "/home/aryadne/.ssh/known_hosts" -R raspberrypi.local` if you have done this with another raspberrypi before)_:
+
+    `ssh pi@raspberrypi.local`
+   
+5. Create the makepi.sh file using nano:
+
+    `nano makepi.sh`
+
+6. Copy and past the content from the file: raspberry_pi_cluster/makepi.sh to the makepi.sh created before.
+
+7. Run the file using sh using the parameters: hostname, static ip, gateway ip, and password. Ex.: 
+
+    `sh makepi.sh cloud10 192.168.0.10 192.168.0.1 yourPassword`
+
