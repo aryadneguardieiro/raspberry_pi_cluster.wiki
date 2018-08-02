@@ -6,7 +6,7 @@ In this initial setup we will install the Raspbian OS to the raspberrypi, instal
 
 3. Connect the raspberrypi to the local network.
 
-4. Access the raspberrypi using ssh _(you may need to run `ssh-keygen -f "/home/aryadne/.ssh/known_hosts" -R raspberrypi.local` if you have done this with another raspberrypi before)_:
+4. Access the raspberrypi using ssh, user pi and password _raspberry_  _(you may need to run `ssh-keygen -f "/home/aryadne/.ssh/known_hosts" -R raspberrypi.local` if you have done this with another raspberrypi before)_:
 
     `ssh pi@raspberrypi.local`
    
