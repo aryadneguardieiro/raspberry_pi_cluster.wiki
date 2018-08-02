@@ -25,3 +25,5 @@ In this initial setup we will install the Raspbian OS to the raspberrypi, instal
     `ssh pi@raspberrypi.local` _(new password)_
 
     `tail -f log.txt`
+
+8. After the reboots, if you can not reach the raspberrypi using the ssh like before, it probably has finished to be configured. Now, you can only access it in a networking using the same configuration. 
