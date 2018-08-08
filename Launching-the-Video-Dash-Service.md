@@ -1,0 +1,13 @@
+To start the Video Dash Service in your Kubernetes cluster, you will need to have a NSF server that will provide your video files. 
+
+The configuration of the ip and directory's location on this server is done on the file: [video-dash-resources.yaml](https://github.com/aryadneguardieiro/raspberry_pi_cluster/blob/master/video-dash-files/video-dash-resources.yaml). 
+
+After make the ajusts on this file, you will need to run:
+
+`kubectl apply -f video-dash-resources.yaml`
+
+on your kubernetes cluster already up and running.
+
+If  you need to exclude this service and all its resources you may execute the file: [destroy_video-dash.sh](https://github.com/aryadneguardieiro/raspberry_pi_cluster/blob/master/video-dash-files/destroy_video-dash.sh)
+
+`sh destroy_video-dash.sh`
