@@ -10,7 +10,7 @@ In this initial setup we will install the Raspbian OS to the raspberrypi, instal
 
     `ssh pi@raspberrypi.local`
    
-5. Create the makepi.sh file using nano:
+5. Create the [makepi.sh](https://github.com/aryadneguardieiro/raspberry_pi_cluster/blob/master/raspberrypi-configuration-files/makepi.sh) file using nano:
 
     `nano makepi.sh`
 
