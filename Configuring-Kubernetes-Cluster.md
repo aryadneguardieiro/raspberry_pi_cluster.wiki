@@ -1,10 +1,10 @@
 After run the instalation script on the raspberripies ([Initial Raspberrypi Set up](https://github.com/aryadneguardieiro/raspberry_pi_cluster/wiki/Initial-raspberrypi-setup)), it is time to initiate and configure the Kubernetes cluster.
 
-First, start the cluster using the file [kubeadm_config.yaml](https://github.com/aryadneguardieiro/raspberry_pi_cluster/blob/master/kubernetes-configuration-files/kubeadm_config.yaml): 
+1. Start the cluster using the file [kubeadm_config.yaml](https://github.com/aryadneguardieiro/raspberry_pi_cluster/blob/master/kubernetes-configuration-files/kubeadm_config.yaml): 
 
-`sudo kubeadm init --config kubeadm_config.yaml`
+    `sudo kubeadm init --config kubeadm_config.yaml`
 
-Execute the suggested commands of the previous output, but save the join command for later. The commands to be run will be simillar to:
+2. Execute the suggested commands of the previous output, but save the join command for later. The commands to be run will be simillar to:
 
     `rm -r $HOME/.kube`
 
@@ -23,29 +23,31 @@ Execute the suggested commands of the previous output, but save the join command
     `systemctl restart docker`
 
 
-Apply the network file (we will use weave network here):
+3. Apply the network file (we will use weave network here):
 
-`kubectl apply -f "https://cloud.weave.works/k8s/net?k8s-version=$(kubectl version | base64 | tr -d '\n')"`
+    `kubectl apply -f "https://cloud.weave.works/k8s/net?k8s-version=$(kubectl version | base64 | tr -d '\n')"`
 
-Run:
+4. To make the proxy service on 192.168.0.30 available even in cause of shutdown, run:
 
-`nohup kubectl proxy --address="192.168.0.30" &`
+    `nohup kubectl proxy --address="192.168.0.30" &`
 
-To make the proxy service on 192.168.0.30 avaiable even in cause of shutdown.
-
-Edit the kube-proxy daemonset file, adding the `nodeSelector` with the amd64 arch after `hostNetwork`tag:
+5. Edit the kube-proxy daemonset file, adding the `nodeSelector` with the amd64 arch after `hostNetwork` tag:
 
     `kubectl edit daemonset kube-proxy -n kube-system`
 
     `nodeSelector:`
+
         `beta.kubernetes.io/arch: amd64`
 
-Then apply the file [daemonset-arm.yaml](https://github.com/aryadneguardieiro/raspberry_pi_cluster/blob/master/kubernetes-configuration-files/daemonset-arm.yaml): 
+6. Then apply the file [daemonset-arm.yaml](https://github.com/aryadneguardieiro/raspberry_pi_cluster/blob/master/kubernetes-configuration-files/daemonset-arm.yaml): 
 
     `kubectl apply -f daemonset-arm.yaml`
 
-After this step you can run the nodes join command given at the first command output at each node of your network. 
+7. After this step you can run the nodes join command given at the first command output at each node of your network that you should have saved. Something like:
 
+    `sudo kubeadm join 192.168.0.30:6443 --token vjh4y9.op30xyp02k0eji1i --discovery-token-ca-cert-hash sha256:598513723f2868b84e80c084cdbd2fcdd3130cd9200fe08296baff5408b4c78c`
+
+Bonus: 
 If you want to remove a node from the network you can run on it: 
 
     `sudo kubeadm reset`
