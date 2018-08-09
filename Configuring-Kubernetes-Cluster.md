@@ -27,4 +27,4 @@ Then apply the file [daemonset-arm.yaml](https://github.com/aryadneguardieiro/ra
 
     `kubectl apply -f daemonset-arm.yaml`
 
-After this steps you can run the nodes join command given at the first command output.
+After this step you can run the nodes join command given at the first command output at each node of your network.
