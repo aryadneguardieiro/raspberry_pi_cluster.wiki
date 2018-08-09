@@ -4,7 +4,24 @@ First, start the cluster using the file [kubeadm_config.yaml](https://github.com
 
 `sudo kubeadm init --config kubeadm_config.yaml`
 
-Execute the suggested commands of the previous output, but not the join nodes command. This command will be executed later, and we suggest you to save it somewhere.
+Execute the suggested commands of the previous output, but save the join command for later. The commands to be run will be simillar to:
+
+    `rm -r $HOME/.kube`
+
+    `mkdir -p $HOME/.kube`
+
+    `sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config`
+
+    `sudo chown $(id -u):$(id -g) $HOME/.kube/config`
+
+    `sudo sed -i "s/--kubeconfig=\/etc\/kubernetes\/kubelet.conf\"/--kubeconfig=\/etc\/kubernetes\/kubelet.conf --cgroup-driver=cgroupfs\"/" /etc/systemd/system/kubelet.service.d/10-kubeadm.conf`
+
+    `sudo sed -i "s/\$KUBELET_NETWORK_ARGS //" /etc/systemd/system/kubelet.service.d/10-kubeadm.conf`
+	
+    `systemctl daemon-reload`
+
+    `systemctl restart docker`
+
 
 Apply the network file (we will use weave network here):
 
@@ -27,4 +44,17 @@ Then apply the file [daemonset-arm.yaml](https://github.com/aryadneguardieiro/ra
 
     `kubectl apply -f daemonset-arm.yaml`
 
-After this step you can run the nodes join command given at the first command output at each node of your network.
+After this step you can run the nodes join command given at the first command output at each node of your network. 
+
+If you want to remove a node from the network you can run on it: 
+
+    `sudo kubeadm reset`
+
+And on the master node:
+
+    `kubectl drain $NODENAME`
+
+This will gracefully remove the node from the network relocating its pods to other nodes if necessary.
+
+
+
