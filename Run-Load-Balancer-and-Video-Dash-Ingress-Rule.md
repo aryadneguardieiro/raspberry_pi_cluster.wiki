@@ -25,6 +25,7 @@ By this time, you should see a pod running in nginx-ingress namespace:
 This should return something like this:
 
 NAME                             READY     STATUS    RESTARTS   AGE
+
 nginx-ingress-78bc7fdbcc-v6sgd   1/1       Running   0          3d
 
 Then we need to expose this ingress-controller as a node-port service:
@@ -38,6 +39,7 @@ And we should see the service, and its port when running the following:
 This should return something like this:
 
 NAME            TYPE       CLUSTER-IP      EXTERNAL-IP   PORT(S)                      AGE
+
 nginx-ingress   NodePort   192.168.2.152   <none>        80:30976/TCP,443:32560/TCP   3d
 
 Here, 30976 is the port we'd use to access via http, and 32560 is the port we'd use to access via https
