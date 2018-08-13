@@ -2,6 +2,7 @@ In order to get the ingress controller up and running, do the following:
 * Navigate to the raspberry_pi_cluster/video-dash-files/loadbalancer
 
 Then execute these commands:
+
 `$ kubectl apply -f common/ns-and-sa.yaml`
 
 This will create the namespace nginx-ingress as well as the Service Account nginx-ingress
