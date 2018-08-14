@@ -53,10 +53,10 @@ _Bonus:_
 
 If you want to remove a node from the network you can run on it: 
 
-    `$ sudo kubeadm reset`
+`$ sudo kubeadm reset`
 
 And on the master node:
 
-    `$ kubectl drain $NODENAME`
+`$ kubectl drain $NODENAME`
 
 This will gracefully remove the node from the network relocating its pods to other nodes if necessary.
