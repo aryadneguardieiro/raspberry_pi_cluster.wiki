@@ -11,7 +11,8 @@ Then execute this, in order to create an auto-signed certificate to the controll
 
 `$ kubectl apply -f common/default-server-secret.yaml`
 
-***
+Then, execute these:
+
 `$ kubectl apply -f common/nginx-config.yaml`
 
 `$ kubectl apply -f rbac/rbac.yaml`
