@@ -8,4 +8,4 @@ In this Wiki you will find the following information:
 
 4. [Running the Prometheus Service](https://github.com/aryadneguardieiro/raspberry_pi_cluster/wiki/Running-the-Prometheus-Service)
 
-5. [Running Load Balancer and Video Dash Ingress Rule] (https://github.com/aryadneguardieiro/raspberry_pi_cluster/wiki/Running-Load-Balancer-and-Video-Dash-Ingress-Rule)
+5. [Running Load Balancer and Video Dash Ingress Rule](https://github.com/aryadneguardieiro/raspberry_pi_cluster/wiki/Running-Load-Balancer-and-Video-Dash-Ingress-Rule)
