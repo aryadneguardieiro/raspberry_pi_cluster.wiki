@@ -49,7 +49,7 @@ After run the instalation script on the raspberripies ([Initial Raspberrypi Set 
 
     `$ sudo kubeadm join 192.168.0.30:6443 --token vjh4y9.op30xyp02k0eji1i --discovery-token-ca-cert-hash sha256:598513723f2868b84e80c084cdbd2fcdd3130cd9200fe08296baff5408b4c78c`
 
-*Bonus:*
+_Bonus:_
 
 If you want to remove a node from the network you can run on it: 
 
