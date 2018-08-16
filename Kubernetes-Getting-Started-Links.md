@@ -9,4 +9,5 @@ Kubernetes orchestration getting started:
 4. Creating a different scheduler: https://kubernetes.io/blog/2017/03/advanced-scheduling-in-kubernetes/
 
 5. HTTP API Prometheus: https://prometheus.io/docs/prometheus/latest/querying/api/ 
-        Example: http://192.168.2.69:8080/api/v1/query?query=up
+
+        Example: `curl http://192.168.2.69:8080/api/v1/query?query=up`
