@@ -10,4 +10,4 @@ Kubernetes orchestration getting started:
 
 5. HTTP API Prometheus: https://prometheus.io/docs/prometheus/latest/querying/api/ 
 
-        Example: `curl http://192.168.2.69:8080/api/v1/query?query=up`
+        Example: $ curl http://192.168.2.69:8080/api/v1/query?query=up
