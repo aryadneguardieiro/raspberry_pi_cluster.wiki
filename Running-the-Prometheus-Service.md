@@ -26,7 +26,7 @@ The tutorial shown on this wiki page was strongly inspired by [How To Setup Prom
 
 6. To check it out the a file where the data is stored:
 
-    `kubectl exec -it --namespace=monitoring prometheus-deployment-78c47cc8d5-gp4jw cat /prometheus/wal/000001`
+    `$ kubectl exec -it --namespace=monitoring prometheus-deployment-78c47cc8d5-gp4jw cat /prometheus/wal/000001`
 
     Replacing "prometheus-deployment-78c47cc8d5-gp4jw" by your pod name and "000001" by the name of the file you want to see.
 
