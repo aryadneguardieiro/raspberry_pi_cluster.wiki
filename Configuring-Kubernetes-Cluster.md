@@ -47,9 +47,11 @@ After run the instalation script on the raspberripies ([Initial Raspberrypi Set 
 
     `$ kubectl apply -f daemonset-arm.yaml`
 
-## At another regular node
+## Regular node
 1. Download docker and kubernetes: 
 
+    `sudo apt-get install -qy kubeadm=1.11.0-00`
+    
 
 1. Run: 
 
