@@ -1,5 +1,7 @@
 After run the instalation script on the raspberripies ([Initial Raspberrypi Set up](https://github.com/aryadneguardieiro/raspberry_pi_cluster/wiki/Initial-raspberrypi-setup)), it is time to initiate and configure the Kubernetes cluster.
 
+## Master node
+
 1. Start the cluster using the file [kubeadm_config.yaml](https://github.com/aryadneguardieiro/raspberry_pi_cluster/blob/master/kubernetes-configuration-files/kubeadm_config.yaml): 
 
     `$ sudo kubeadm init --config kubeadm_config.yaml`
@@ -45,7 +47,21 @@ After run the instalation script on the raspberripies ([Initial Raspberrypi Set 
 
     `$ kubectl apply -f daemonset-arm.yaml`
 
-7. After this step you can run the nodes join command given at the first command output at each node of your network that you should have saved. Something like:
+## At another regular node
+1. Download docker and kubernetes: 
+
+
+1. Run: 
+
+    `$ sudo sed -i "s/--kubeconfig=\/etc\/kubernetes\/kubelet.conf\"/--kubeconfig=\/etc\/kubernetes\/kubelet.conf --cgroup-driver=cgroupfs\"/" /etc/systemd/system/kubelet.service.d/10-kubeadm.conf`
+
+    `$ sudo sed -i "s/\$KUBELET_NETWORK_ARGS //" /etc/systemd/system/kubelet.service.d/10-kubeadm.conf`
+	
+    `$ systemctl daemon-reload`
+
+    `$ systemctl restart docker`
+
+2. After this step you can run the nodes join command given at the first command output at each node of your network that you should have saved. Something like:
 
     `$ sudo kubeadm join 192.168.0.30:6443 --token vjh4y9.op30xyp02k0eji1i --discovery-token-ca-cert-hash sha256:598513723f2868b84e80c084cdbd2fcdd3130cd9200fe08296baff5408b4c78c`
 
@@ -60,3 +76,13 @@ And on the master node:
 `$ kubectl drain $NODENAME`
 
 This will gracefully remove the node from the network relocating its pods to other nodes if necessary.
+
+To remove completly kubernetes:
+
+`kubeadm reset`
+
+`sudo apt-get purge kubeadm kubectl kubelet kubernetes-cni kube*`
+
+`sudo apt-get autoremove`
+
+`sudo rm -rf ~/.kube`
