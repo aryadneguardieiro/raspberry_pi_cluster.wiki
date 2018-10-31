@@ -5,49 +5,54 @@ After run the instalation script on the raspberripies ([Initial Raspberrypi Set 
 
     `$ sudo apt-get remove docker docker-engine docker.io`
 
-    `$ sudo apt-get install \
-       apt-transport-https \
+        $ sudo apt-get install \`
+
+       `apt-transport-https \
+
        ca-certificates \
+
        curl \
+
        software-properties-common`
 
      `$ curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -`
 
      `$ sudo add-apt-repository \
+
         "deb [arch=amd64] https://download.docker.com/linux/ubuntu \
+
         $(lsb_release -cs) \
+
        stable"`
 
      `$ sudo apt-get update`
 
-     If the version **docker-ce=18.06.1~ce~3-0~ubuntu** appears with the command:
+     If the version **docker-ce=18.06.1\~ce\~3-0~ubuntu** appears with the command:
 
         `$ apt-cache madison docker-ce`
 
      Run:
 
-        `sudo apt-get install docker-ce=18.06.1~ce~3-0~ubuntu`
+        `$ sudo apt-get install docker-ce=18.06.1~ce~3-0~ubuntu`
 
      Check if the docker was installed running:
 
-        `docker version`
+        `$ docker version`
 
 2. Install kubeadm in the used version (v1.11.0)
 
-    `sudo apt-get update`
+    `$ sudo apt-get update`
 
-    `curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo apt-key add -`
+    `$ curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo apt-key add -`
 
-    `echo "deb http://apt.kubernetes.io/ kubernetes-xenial main" | sudo tee /etc/apt/sources.list.d/kubernetes.list`
+    `$ echo "deb http://apt.kubernetes.io/ kubernetes-xenial main" | sudo tee /etc/apt/sources.list.d/kubernetes.list`
 
-    `sudo apt-get install -qy kubeadm=1.11.0-00 kubectl=1.11.0-00 kubelet=1.11.0-00`
-
-
+    `$ sudo apt-get install -qy kubeadm=1.11.0-00 kubectl=1.11.0-00 kubelet=1.11.0-00`
 
 
-    sudo apt-get remove docker docker-engine docker.io
-    sudo apt-cache policy docker-ce
-    sudo apt-get install docker-ce=18.6.1~ce-0~ubuntu
+     Check if kubernetes is installed in the correct version:
+     
+         `$ kubeadm version`
 
 3. Start the cluster using the file [kubeadm_config.yaml](https://github.com/aryadneguardieiro/raspberry_pi_cluster/blob/master/kubernetes-configuration-files/kubeadm_config.yaml): 
 
@@ -95,17 +100,15 @@ After run the instalation script on the raspberripies ([Initial Raspberrypi Set 
     `$ kubectl apply -f daemonset-arm.yaml`
 
 ## Regular nodes
-1. Run steps 1 and 2 from the master node. Download docker and kubernetes: 
-
-    `sudo apt-get install -qy kubeadm=1.11.0-00 kubectl=1.11.0-00 kubelet=1.11.0-00` 
+1. Run steps 1 and 2 from the master node. 
 
 2. Run: 
 
     `$ sudo sed -i "s/--kubeconfig=\/etc\/kubernetes\/kubelet.conf\"/--kubeconfig=\/etc\/kubernetes\/kubelet.conf --cgroup-driver=cgroupfs\"/" /etc/systemd/system/kubelet.service.d/10-kubeadm.conf`
 
-    `$ systemctl daemon-reload`
+    `$ sudo systemctl daemon-reload`
 
-    `$ systemctl restart docker`
+    `$ sudo systemctl restart docker`
 
 3. After this step you can run the nodes join command given at the first command output at each node of your network that you should have saved. Something like:
 
