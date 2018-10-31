@@ -3,31 +3,25 @@ After run the instalation script on the raspberripies ([Initial Raspberrypi Set 
 ## Master node
 1. Install docker used version:
 
-    `$ sudo apt-get remove docker docker-engine docker.io`
+```
+    $ sudo apt-get remove docker docker-engine docker.io
 
-        $ sudo apt-get install \`
+    $ sudo apt-get install \
+    apt-transport-https \
+    ca-certificates \
+    curl \
+    software-properties-common
 
-       `apt-transport-https \
+    $ curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
 
-       ca-certificates \
+    $ sudo add-apt-repository \
+    "deb [arch=amd64] https://download.docker.com/linux/ubuntu \
+    $(lsb_release -cs) \
+    stable"
 
-       curl \
-
-       software-properties-common`
-
-     `$ curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -`
-
-     `$ sudo add-apt-repository \
-
-        "deb [arch=amd64] https://download.docker.com/linux/ubuntu \
-
-        $(lsb_release -cs) \
-
-       stable"`
-
-     `$ sudo apt-get update`
-
-     If the version **docker-ce=18.06.1\~ce\~3-0~ubuntu** appears with the command:
+    $ sudo apt-get update
+```
+     If the version docker-ce=18.06.1\~ce\~3-0~ubuntu appears with the command:
 
         `$ apt-cache madison docker-ce`
 
@@ -113,6 +107,10 @@ After run the instalation script on the raspberripies ([Initial Raspberrypi Set 
 3. After this step you can run the nodes join command given at the first command output at each node of your network that you should have saved. Something like:
 
     `$ sudo kubeadm join 192.168.0.30:6443 --token vjh4y9.op30xyp02k0eji1i --discovery-token-ca-cert-hash sha256:598513723f2868b84e80c084cdbd2fcdd3130cd9200fe08296baff5408b4c78c`
+
+
+***
+
 
 _Bonus:_
 
