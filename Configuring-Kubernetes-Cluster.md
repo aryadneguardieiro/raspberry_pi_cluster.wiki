@@ -2,18 +2,56 @@ After run the instalation script on the raspberripies ([Initial Raspberrypi Set 
 
 ## Master node
 1. Install docker used version:
+
+    `$ sudo apt-get remove docker docker-engine docker.io`
+
+    `$ sudo apt-get install \
+       apt-transport-https \
+       ca-certificates \
+       curl \
+       software-properties-common`
+
+     `$ curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -`
+
+     `$ sudo add-apt-repository \
+        "deb [arch=amd64] https://download.docker.com/linux/ubuntu \
+        $(lsb_release -cs) \
+       stable"`
+
+     `$ sudo apt-get update`
+
+     If the version **docker-ce=18.06.1~ce~3-0~ubuntu** appears with the command:
+
+        `$ apt-cache madison docker-ce`
+
+     Run:
+
+        `sudo apt-get install docker-ce=18.06.1~ce~3-0~ubuntu`
+
+     Check if the docker was installed running:
+
+        `docker version`
+
+2. Install kubeadm in the used version (v1.11.0)
+
+    `curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo apt-key add -`
+
+    `echo "deb http://apt.kubernetes.io/ kubernetes-xenial main" | sudo tee /etc/apt/sources.list.d/kubernetes.list`
+
+    `sudo apt-get install -qy kubeadm=1.11.0-00 kubectl=1.11.0-00 kubelet=1.11.0-00`
+
+
+sudo apt-get update
+
     sudo apt-get remove docker docker-engine docker.io
     sudo apt-cache policy docker-ce
     sudo apt-get install docker-ce=18.6.1~ce-0~ubuntu
 
-1. Install the kubernetes used version:
-`sudo apt-get install -qy kubeadm=1.11.0-00 kubectl=1.11.0-00 kubelet=1.11.0-00`  
-
-1. Start the cluster using the file [kubeadm_config.yaml](https://github.com/aryadneguardieiro/raspberry_pi_cluster/blob/master/kubernetes-configuration-files/kubeadm_config.yaml): 
+3. Start the cluster using the file [kubeadm_config.yaml](https://github.com/aryadneguardieiro/raspberry_pi_cluster/blob/master/kubernetes-configuration-files/kubeadm_config.yaml): 
 
     `$ sudo kubeadm init --config kubeadm_config.yaml`
 
-2. Execute the suggested commands of the previous output, but save the join command for later. The commands to be run will be simillar to:
+4. Execute the suggested commands of the previous output, but save the join command for later. The commands to be run will be simillar to:
 
     `$ rm -r $HOME/.kube`
 
@@ -32,15 +70,15 @@ After run the instalation script on the raspberripies ([Initial Raspberrypi Set 
     `$ sudo systemctl restart docker`
 
 
-3. Apply the network file (we will use weave network here):
+5. Apply the network file (we will use weave network here):
 
     `$ kubectl apply -f "https://cloud.weave.works/k8s/net?k8s-version=$(kubectl version | base64 | tr -d '\n')"`
 
-4. To make the proxy service on 192.168.0.30 available even in cause of shutdown, run:
+6. To make the proxy service on 192.168.0.30 available even in cause of shutdown, run:
 
     `$ nohup kubectl proxy --address="192.168.0.30" &`
 
-5. Edit the kube-proxy daemonset file, adding the `nodeSelector` with the amd64 arch after `hostNetwork` tag:
+7. Edit the kube-proxy daemonset file, adding the `nodeSelector` with the amd64 arch after `hostNetwork` tag:
 
     `$ kubectl edit daemonset kube-proxy -n kube-system`
 
@@ -50,27 +88,24 @@ After run the instalation script on the raspberripies ([Initial Raspberrypi Set 
         beta.kubernetes.io/arch: amd64
 ```
 
-6. Then apply the file [daemonset-arm.yaml](https://github.com/aryadneguardieiro/raspberry_pi_cluster/blob/master/kubernetes-configuration-files/daemonset-arm.yaml): 
+8. Then apply the file [daemonset-arm.yaml](https://github.com/aryadneguardieiro/raspberry_pi_cluster/blob/master/kubernetes-configuration-files/daemonset-arm.yaml): 
 
     `$ kubectl apply -f daemonset-arm.yaml`
 
 ## Regular nodes
-1. Download docker and kubernetes: 
-
+1. Run steps 1 and 2 from the master node. Download docker and kubernetes: 
 
     `sudo apt-get install -qy kubeadm=1.11.0-00 kubectl=1.11.0-00 kubelet=1.11.0-00` 
 
-1. Run: 
+2. Run: 
 
     `$ sudo sed -i "s/--kubeconfig=\/etc\/kubernetes\/kubelet.conf\"/--kubeconfig=\/etc\/kubernetes\/kubelet.conf --cgroup-driver=cgroupfs\"/" /etc/systemd/system/kubelet.service.d/10-kubeadm.conf`
 
-    `$ sudo sed -i "s/\$KUBELET_NETWORK_ARGS //" /etc/systemd/system/kubelet.service.d/10-kubeadm.conf`
-	
     `$ systemctl daemon-reload`
 
     `$ systemctl restart docker`
 
-2. After this step you can run the nodes join command given at the first command output at each node of your network that you should have saved. Something like:
+3. After this step you can run the nodes join command given at the first command output at each node of your network that you should have saved. Something like:
 
     `$ sudo kubeadm join 192.168.0.30:6443 --token vjh4y9.op30xyp02k0eji1i --discovery-token-ca-cert-hash sha256:598513723f2868b84e80c084cdbd2fcdd3130cd9200fe08296baff5408b4c78c`
 
