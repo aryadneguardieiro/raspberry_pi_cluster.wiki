@@ -34,6 +34,8 @@ After run the instalation script on the raspberripies ([Initial Raspberrypi Set 
 
 2. Install kubeadm in the used version (v1.11.0)
 
+    `sudo apt-get update`
+
     `curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo apt-key add -`
 
     `echo "deb http://apt.kubernetes.io/ kubernetes-xenial main" | sudo tee /etc/apt/sources.list.d/kubernetes.list`
@@ -41,7 +43,7 @@ After run the instalation script on the raspberripies ([Initial Raspberrypi Set 
     `sudo apt-get install -qy kubeadm=1.11.0-00 kubectl=1.11.0-00 kubelet=1.11.0-00`
 
 
-sudo apt-get update
+
 
     sudo apt-get remove docker docker-engine docker.io
     sudo apt-cache policy docker-ce
