@@ -1,6 +1,13 @@
 After run the instalation script on the raspberripies ([Initial Raspberrypi Set up](https://github.com/aryadneguardieiro/raspberry_pi_cluster/wiki/Initial-raspberrypi-setup)), it is time to initiate and configure the Kubernetes cluster.
 
 ## Master node
+1. Install docker used version:
+    sudo apt-get remove docker docker-engine docker.io
+    sudo apt-cache policy docker-ce
+    sudo apt-get install docker-ce=18.6.1~ce-0~ubuntu
+
+1. Install the kubernetes used version:
+`sudo apt-get install -qy kubeadm=1.11.0-00 kubectl=1.11.0-00 kubelet=1.11.0-00`  
 
 1. Start the cluster using the file [kubeadm_config.yaml](https://github.com/aryadneguardieiro/raspberry_pi_cluster/blob/master/kubernetes-configuration-files/kubeadm_config.yaml): 
 
@@ -20,9 +27,9 @@ After run the instalation script on the raspberripies ([Initial Raspberrypi Set 
 
     `$ sudo sed -i "s/\$KUBELET_NETWORK_ARGS //" /etc/systemd/system/kubelet.service.d/10-kubeadm.conf`
 	
-    `$ systemctl daemon-reload`
+    `$ sudo systemctl daemon-reload`
 
-    `$ systemctl restart docker`
+    `$ sudo systemctl restart docker`
 
 
 3. Apply the network file (we will use weave network here):
@@ -47,11 +54,11 @@ After run the instalation script on the raspberripies ([Initial Raspberrypi Set 
 
     `$ kubectl apply -f daemonset-arm.yaml`
 
-## Regular node
+## Regular nodes
 1. Download docker and kubernetes: 
 
-    `sudo apt-get install -qy kubeadm=1.11.0-00`
-    
+
+    `sudo apt-get install -qy kubeadm=1.11.0-00 kubectl=1.11.0-00 kubelet=1.11.0-00` 
 
 1. Run: 
 
@@ -88,3 +95,5 @@ To remove completly kubernetes:
 `sudo apt-get autoremove`
 
 `sudo rm -rf ~/.kube`
+
+`reboot`
