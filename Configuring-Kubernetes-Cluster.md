@@ -21,9 +21,10 @@ After run the instalation script on the raspberripies ([Initial Raspberrypi Set 
 
     $ sudo apt-get update
 ```
-     If the version docker-ce=18.06.1\~ce\~3-0~ubuntu appears with the command:
+     If the version docker-ce=18.06.1~ce~3-0~ubuntu appears with the command:
 
         `$ apt-cache madison docker-ce`
+
 
      Run:
 
