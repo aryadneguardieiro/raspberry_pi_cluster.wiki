@@ -36,11 +36,11 @@ After run the instalation script on the raspberripies ([Initial Raspberrypi Set 
 
 2. Install kubeadm in the used version (v1.11.0)
 
-    `$ sudo apt-get update`
+    `$ sudo apt-get update && sudo apt-get install -y apt-transport-https`
 
     `$ curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo apt-key add -`
 
-    `$ echo "deb http://apt.kubernetes.io/ kubernetes-xenial main" | sudo tee /etc/apt/sources.list.d/kubernetes.list`
+    `$ echo "deb https://apt.kubernetes.io/ kubernetes-xenial main" | sudo tee -a /etc/apt/sources.list.d/kubernetes.list`
 
     `$ sudo apt-get install -qy kubeadm=1.11.0-00 kubectl=1.11.0-00 kubelet=1.11.0-00`
 
