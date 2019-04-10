@@ -42,7 +42,7 @@ After run the instalation script on the raspberripies ([Initial Raspberrypi Set 
 
     `$ echo "deb https://apt.kubernetes.io/ kubernetes-xenial main" | sudo tee -a /etc/apt/sources.list.d/kubernetes.list`
 
-    `$ sudo apt-get install -qy kubeadm=1.11.0-00 kubectl=1.11.0-00 kubelet=1.11.0-00`
+    `$ sudo apt-get install -qy kubeadm=1.11.0-00`
 
 
      Check if kubernetes is installed in the correct version:
