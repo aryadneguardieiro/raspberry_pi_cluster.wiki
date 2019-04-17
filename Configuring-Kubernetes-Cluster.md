@@ -121,7 +121,8 @@ If you want to remove a node from the network you can run on it:
 
 And on the master node:
 
-`$ kubectl drain $NODENAME`
+`$ kubectl drain <node name> --delete-local-data --force --ignore-daemonsets`
+`$ kubectl delete <node name>`
 
 This will gracefully remove the node from the network relocating its pods to other nodes if necessary.
 
